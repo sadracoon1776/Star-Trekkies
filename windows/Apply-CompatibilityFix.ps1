@@ -18,7 +18,7 @@ function Resolve-GameDirectory {
 function Get-TextEncoding {
     param([byte[]]$Bytes)
     if ($Bytes.Length -ge 3 -and $Bytes[0] -eq 0xEF -and $Bytes[1] -eq 0xBB -and $Bytes[2] -eq 0xBF) {
-        return New-Object System.Text.UTF8Encoding($true)
+        return [System.Text.UTF8Encoding]::new($true)
     }
     if ($Bytes.Length -ge 2 -and $Bytes[0] -eq 0xFF -and $Bytes[1] -eq 0xFE) { return [System.Text.Encoding]::Unicode }
     if ($Bytes.Length -ge 2 -and $Bytes[0] -eq 0xFE -and $Bytes[1] -eq 0xFF) { return [System.Text.Encoding]::BigEndianUnicode }
@@ -71,7 +71,7 @@ $backupPath = "$iniPath.backup-$(Get-Date -Format 'yyyyMMdd-HHmmss')"
 if ($PSCmdlet.ShouldProcess($iniPath, 'Back up and set [Mouse] async=0, hwblit=1')) {
     [System.IO.File]::Copy($iniPath, $backupPath, $false)
     $writeEncoding = $encoding
-    if ($encoding -is [System.Text.UTF8Encoding]) { $writeEncoding = New-Object System.Text.UTF8Encoding($false) }
+    if ($encoding -is [System.Text.UTF8Encoding]) { $writeEncoding = [System.Text.UTF8Encoding]::new($false) }
     [System.IO.File]::WriteAllText($iniPath, $updatedText, $writeEncoding)
     Write-Host "Updated: $iniPath" -ForegroundColor Green
     Write-Host "Backup:  $backupPath"
