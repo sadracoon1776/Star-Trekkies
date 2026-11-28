@@ -15,15 +15,15 @@ function Find-GameExecutable {
     $candidates += @(
         (Join-Path $PSScriptRoot '..\Star Trek Starfleet Command Gold Edition\sfc.exe'),
         (Join-Path $env:ProgramFiles 'GOG Games\Star Trek - Starfleet Command\sfc.exe'),
-        (Join-Path \${env:ProgramFiles(x86)} 'GOG Games\Star Trek - Starfleet Command\sfc.exe'),
+        (Join-Path ${env:ProgramFiles(x86)} 'GOG Games\Star Trek - Starfleet Command\sfc.exe'),
         (Join-Path $env:ProgramFiles 'Star Trek - Starfleet Command\sfc.exe'),
-        (Join-Path \${env:ProgramFiles(x86)} 'Star Trek - Starfleet Command\sfc.exe'),
+        (Join-Path ${env:ProgramFiles(x86)} 'Star Trek - Starfleet Command\sfc.exe'),
         (Join-Path $env:LOCALAPPDATA 'GOG.com\Games\Star Trek - Starfleet Command\sfc.exe')
     )
     foreach ($candidate in ($candidates | Select-Object -Unique)) {
         if ($candidate -and (Test-Path -LiteralPath $candidate -PathType Leaf)) { return (Resolve-Path -LiteralPath $candidate).Path }
     }
-    $roots = @($env:ProgramFiles, \${env:ProgramFiles(x86)}, $env:LOCALAPPDATA) | Where-Object { $_ -and (Test-Path -LiteralPath $_) } | Select-Object -Unique
+    $roots = @($env:ProgramFiles, ${env:ProgramFiles(x86)}, $env:LOCALAPPDATA) | Where-Object { $_ -and (Test-Path -LiteralPath $_) } | Select-Object -Unique
     foreach ($root in $roots) {
         $found = Get-ChildItem -LiteralPath $root -Filter $exeName -File -Recurse -ErrorAction SilentlyContinue |
             Where-Object { $_.FullName -match 'Star Trek.*Starfleet Command|Starfleet Command' } | Select-Object -First 1
