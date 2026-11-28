@@ -18,7 +18,7 @@ if ($GamePath) {
 }
 $candidates += @(
     (Join-Path $env:ProgramFiles 'GOG Games\Star Trek - Starfleet Command\sfc.exe'),
-    (Join-Path \${env:ProgramFiles(x86)} 'GOG Games\Star Trek - Starfleet Command\sfc.exe')
+    (Join-Path ${env:ProgramFiles(x86)} 'GOG Games\Star Trek - Starfleet Command\sfc.exe')
 )
 $exe = $candidates | Where-Object { $_ -and (Test-Path -LiteralPath $_ -PathType Leaf) } | Select-Object -First 1
 if ($exe) {
