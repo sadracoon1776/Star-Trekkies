@@ -30,12 +30,24 @@ if ($exe) {
     Add-Report ('Product version: ' + $item.VersionInfo.ProductVersion)
     $dir = Split-Path -Parent $exe
     Add-Report ('Working directory: ' + $dir)
-    foreach ($name in @('sfc.exe', 'goggame-1429172763.dll', 'ddraw.dll', 'd3d8.dll', 'd3d9.dll', 'dinput.dll', 'winmm.dll')) {
+    foreach ($name in @('sfc.exe', 'Starfleet.exe', 'sfc.ini', 'goggame-1429172763.dll', 'ddraw.dll', 'd3d8.dll', 'd3d9.dll', 'dinput.dll', 'winmm.dll', 'dplay.dll', 'dpnet.dll')) {
         $path = Join-Path $dir $name
         $state = if (Test-Path -LiteralPath $path) { 'present' } else { 'not found' }
         Add-Report ($name + ': ' + $state)
     }
 } else { Add-Report 'Executable sfc.exe: NOT FOUND in supplied/common GOG locations' }
+try {
+    $directPlay = Get-WindowsOptionalFeature -Online -FeatureName DirectPlay -ErrorAction Stop
+    Add-Report ('Windows DirectPlay feature: ' + $directPlay.State)
+} catch {
+    Add-Report ('Windows DirectPlay feature: unable to query (' + $_.Exception.Message + ')')
+}
+try {
+    foreach ($profile in (Get-NetConnectionProfile -ErrorAction Stop)) {
+        Add-Report ('Network profile: ' + $profile.Name + ' / ' + $profile.NetworkCategory)
+    }
+} catch { Add-Report 'Network profiles: unable to query' }
+Add-Report 'Documented DirectPlay UDP ports: 47624 and 2300-2400'
 Add-Report ''
 Add-Report 'This report is read-only. No compatibility flags or game files were changed.'
 $outDir = Join-Path $PSScriptRoot 'reports'
